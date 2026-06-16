@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AppState, Attraction, TravelTask, JournalEntry } from '@/types';
+import type { AppState, Attraction, TravelTask, JournalEntry, EmergencyContact } from '@/types';
 import { defaultTasks } from '@/data/defaultTasks';
 
 const generateId = () => Math.random().toString(36).substring(2, 9) + Date.now().toString(36);
@@ -40,6 +40,7 @@ export const useAppStore = create<AppState>()(
       },
       activeDate: getTodayString(),
       journals: [],
+      emergencyContacts: [],
 
       toggleFavoriteTopic: (topicId: string) =>
         set((state) => ({
@@ -201,6 +202,37 @@ export const useAppStore = create<AppState>()(
         })),
 
       getJournalById: (id) => get().journals.find((j) => j.id === id),
+
+      addEmergencyContact: (contact) =>
+        set((state) => ({
+          emergencyContacts: [
+            ...state.emergencyContacts,
+            {
+              ...contact,
+              id: generateId(),
+              createdAt: Date.now(),
+            },
+          ],
+        })),
+
+      updateEmergencyContact: (id, data) =>
+        set((state) => ({
+          emergencyContacts: state.emergencyContacts.map((c) =>
+            c.id === id ? { ...c, ...data } : c
+          ),
+        })),
+
+      deleteEmergencyContact: (id) =>
+        set((state) => ({
+          emergencyContacts: state.emergencyContacts.filter((c) => c.id !== id),
+        })),
+
+      checkPhoneExists: (phone, excludeId) => {
+        const { emergencyContacts } = get();
+        return emergencyContacts.some(
+          (c) => c.phone === phone && c.id !== excludeId
+        );
+      },
     }),
     {
       name: 'travel-icebreaker-storage',
@@ -213,6 +245,7 @@ export const useAppStore = create<AppState>()(
           tasksByDate: state.tasksByDate,
           activeDate: state.activeDate,
           journals: state.journals,
+          emergencyContacts: state.emergencyContacts,
         };
         
         // 保留旧字段用于向后兼容（迁移完成后会被删除）

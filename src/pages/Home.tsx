@@ -34,6 +34,14 @@ const navItems = [
     gradient: 'bg-gradient-to-br from-violet-400 to-purple-500',
     delay: 400,
   },
+  {
+    emoji: '🆘',
+    title: '紧急联系卡',
+    description: '报警、急救、使领馆...旅行必备安全号码',
+    path: '/emergency',
+    gradient: 'bg-gradient-to-br from-red-400 to-rose-500',
+    delay: 500,
+  },
 ];
 
 export default function Home() {

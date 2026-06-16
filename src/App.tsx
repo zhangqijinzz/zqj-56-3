@@ -5,6 +5,7 @@ import RouteDraw from "@/pages/RouteDraw";
 import TravelTasks from "@/pages/TravelTasks";
 import Journal from "@/pages/Journal";
 import JournalEditor from "@/pages/JournalEditor";
+import EmergencyContacts from "@/pages/EmergencyContacts";
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/journal" element={<Journal />} />
           <Route path="/journal/new" element={<JournalEditor />} />
           <Route path="/journal/:id" element={<JournalEditor />} />
+          <Route path="/emergency" element={<EmergencyContacts />} />
         </Routes>
       </div>
     </Router>

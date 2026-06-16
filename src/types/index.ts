@@ -52,6 +52,7 @@ export interface AppState {
   tasksByDate: Record<string, TravelTask[]>;
   activeDate: string;
   journals: JournalEntry[];
+  emergencyContacts: EmergencyContact[];
   
   toggleFavoriteTopic: (topicId: string) => void;
   addAttraction: (attraction: Omit<Attraction, 'id' | 'createdAt'>) => void;
@@ -69,6 +70,10 @@ export interface AppState {
   updateJournal: (id: string, data: Partial<JournalEntry>) => void;
   deleteJournal: (id: string) => void;
   getJournalById: (id: string) => JournalEntry | undefined;
+  addEmergencyContact: (contact: Omit<EmergencyContact, 'id' | 'createdAt'>) => void;
+  updateEmergencyContact: (id: string, data: Partial<EmergencyContact>) => void;
+  deleteEmergencyContact: (id: string) => void;
+  checkPhoneExists: (phone: string, excludeId?: string) => boolean;
 }
 
 export type CategoryKey = 'companion' | 'hostel' | 'dining';
@@ -101,3 +106,32 @@ export const stickerTypes = [
   '😊', '🥰', '😆', '🤔', '😴', '🤩', '😎', '🥳',
   '❤️', '💫', '✨', '🔥', '💯', '🎉', '🎊', '🏆',
 ];
+
+export type EmergencyContactType = 'police' | 'medical' | 'embassy' | 'hotel' | 'family' | 'other';
+
+export interface EmergencyContact {
+  id: string;
+  name: string;
+  phone: string;
+  type: EmergencyContactType;
+  note?: string;
+  createdAt: number;
+}
+
+export const emergencyContactTypeLabels: Record<EmergencyContactType, string> = {
+  police: '报警电话',
+  medical: '医疗急救',
+  embassy: '使领馆',
+  hotel: '酒店前台',
+  family: '家人朋友',
+  other: '其他',
+};
+
+export const emergencyContactTypeIcons: Record<EmergencyContactType, string> = {
+  police: '🚔',
+  medical: '🚑',
+  embassy: '🏛️',
+  hotel: '🏨',
+  family: '👨‍👩‍👧',
+  other: '📞',
+};
